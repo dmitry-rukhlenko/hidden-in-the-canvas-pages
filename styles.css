@@ -158,6 +158,12 @@ p {
   overflow-wrap: anywhere;
 }
 
+li,
+th,
+td {
+  overflow-wrap: break-word;
+}
+
 /* The game title is gold Noto Sans at a regular weight, not a heavy display face. */
 h1 {
   margin: 0;
@@ -276,7 +282,7 @@ h1 {
 .card ul,
 .card ol {
   margin: 10px 0;
-  padding-left: 22px;
+  padding-inline-start: 22px;
 }
 
 .card li + li {
@@ -323,24 +329,24 @@ td {
 }
 
 thead th:first-child {
-  border-top-left-radius: 20px;
+  border-start-start-radius: 20px;
 }
 
 thead th:last-child {
-  border-top-right-radius: 20px;
+  border-start-end-radius: 20px;
 }
 
 tbody tr:last-child td:first-child {
-  border-bottom-left-radius: 20px;
+  border-end-start-radius: 20px;
 }
 
 tbody tr:last-child td:last-child {
-  border-bottom-right-radius: 20px;
+  border-end-end-radius: 20px;
 }
 
 caption {
   padding: 0 0 10px;
-  text-align: left;
+  text-align: start;
   color: var(--on-surface-variant);
   font-size: 0.8rem;
   font-weight: 650;
@@ -351,7 +357,7 @@ caption {
 th,
 td {
   padding: 14px 16px;
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -367,7 +373,7 @@ tbody td {
 
 td + td,
 th + th {
-  border-left: 2px solid var(--surface);
+  border-inline-start: 2px solid var(--surface);
 }
 
 /* Keep each purpose, recipient and basis together on narrow screens. */
@@ -412,7 +418,7 @@ th + th {
 
   .table-scroll td + td {
     border-top: 2px solid var(--surface);
-    border-left: 0;
+    border-inline-start: 0;
   }
 
   .table-scroll td::before {
@@ -444,4 +450,54 @@ th + th {
   .card {
     padding: 32px;
   }
+}
+
+/* Language switcher on the privacy pages: compact wrapping pills under the header meta. */
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 14px;
+  font-size: 0.85rem;
+}
+
+.langs a {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--on-surface-variant);
+  background: var(--surface-low);
+  text-decoration: none;
+}
+
+.langs a:hover {
+  color: var(--on-surface);
+}
+
+.langs a[aria-current="page"] {
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+}
+
+/* Arabic letters join, so spacing and case transforms meant for Latin labels break the words. */
+[dir="rtl"] .eyebrow,
+[dir="rtl"] caption,
+[dir="rtl"] .table-scroll td::before {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Korean breaks between words, not inside them. */
+:lang(ko) {
+  word-break: keep-all;
+}
+
+/* Dense Japanese, Korean and Chinese text in the table needs a little more line height. */
+:lang(ja) table,
+:lang(ko) table,
+:lang(zh-Hans) table {
+  line-height: 1.65;
 }
